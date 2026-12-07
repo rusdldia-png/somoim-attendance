@@ -8,8 +8,8 @@ jobs:
   desktop:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
       - name: 문법 검사
@@ -22,15 +22,15 @@ jobs:
   web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - name: TypeScript 준비 (테스트용)
+      - name: 테스트용 패키지 준비 (TypeScript, React)
         run: |
-          npm install --prefix "$RUNNER_TEMP/ts" typescript@5.9.3
+          npm install --prefix "$RUNNER_TEMP/deps" typescript@5.9.3 react@19.2.8
           mkdir -p web/node_modules
-          ln -s "$RUNNER_TEMP/ts/node_modules/typescript" web/node_modules/typescript
+          for p in typescript react; do ln -s "$RUNNER_TEMP/deps/node_modules/$p" "web/node_modules/$p"; done
       - name: 단위 테스트
         working-directory: web
         run: node scripts/run-unit-tests.mjs
