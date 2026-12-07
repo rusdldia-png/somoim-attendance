@@ -1,0 +1,41 @@
+# ── 개인정보·운영 데이터: 절대 커밋하지 않습니다 ──
+desktop/data/
+desktop/profiles/
+desktop/backup/
+desktop/output/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite.creating
+*.xlsx
+*.xls
+
+# ── 비밀값 (Google OAuth·서비스 계정·토큰) ──
+desktop/config/*.json
+!desktop/config/*.example.json
+!desktop/config/crew.json
+!desktop/config/handover.json
+*service-account*.json
+*oauth-token*.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── 실행 환경·빌드 결과 (Release로 따로 배포) ──
+node_modules/
+desktop/runtime/
+desktop/*.exe
+web/dist/
+web/.wrangler/
+web/.vinext/
+web/.next/
+*.tsbuildinfo
+
+# ── 작업 기록 ──
+인계진행.json
+크루설정.json
+*.log
+.DS_Store
+Thumbs.db

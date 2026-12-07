@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "fullBytes": 2481367,
+  "summaryBytes": 2398,
+  "reductionPercent": 99.9,
+  "summaryFixtureMs": 37,
+  "statisticsIdentical": true,
+  "pendingAndCutoffBoundary": true,
+  "originalRequestsAndAuditPreserved": true,
+  "snapshotsAndManualOverridesPreserved": true
+}

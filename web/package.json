@@ -1,0 +1,45 @@
+{
+  "name": "crew-attendance-web",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vinext dev",
+    "build": "vinext build",
+    "start": "vinext start",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "security:audit": "node scripts/security-audit.mjs",
+    "security:images": "node --experimental-strip-types scripts/image-validation-test.mjs",
+    "test:domain": "node --experimental-strip-types scripts/refactor-domain-test.mjs",
+    "test": "node scripts/run-unit-tests.mjs"
+  },
+  "dependencies": {
+    "next": "16.3.8",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.37.1",
+    "@cloudflare/workers-types": "4.20260515.1",
+    "@openai/sites-vite-plugin": "^0.1.0 || ^0.2.0",
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.3.8",
+    "react-server-dom-webpack": "19.2.8",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "vinext": "1.0.0-beta.3",
+    "vite": "8.0.16",
+    "wrangler": "4.92.0"
+  },
+  "type": "module",
+  "description": "소모임 크루 출석관리 웹뷰 (일반회원·운영진 화면, Cloudflare Workers)",
+  "license": "MIT"
+}

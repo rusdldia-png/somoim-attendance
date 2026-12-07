@@ -1,0 +1,12 @@
+{
+  "id": "/member",
+  "name": "우리 크루 출석관리",
+  "short_name": "우리 크루",
+  "lang": "ko",
+  "start_url": "/member",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#202938",
+  "theme_color": "#202938",
+  "icons": []
+}

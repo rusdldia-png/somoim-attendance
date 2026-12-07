@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">기본 프로필</title>
+  <desc id="desc">회색 배경에 사람 실루엣이 표시된 기본 프로필 이미지</desc>
+  <rect width="128" height="128" rx="64" fill="#e8edf3"/>
+  <circle cx="64" cy="48" r="23" fill="#9aa7b7"/>
+  <path d="M24 113c3-25 18-39 40-39s37 14 40 39" fill="#9aa7b7"/>
+</svg>

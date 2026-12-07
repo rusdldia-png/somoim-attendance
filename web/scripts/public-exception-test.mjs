@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {resolve} from 'node:path';
+import {voteTestRuntime} from './vote-test-runtime.mjs';
+const t=await voteTestRuntime(),load=path=>t.load(resolve(path)),snap=load('app/api/_snapshot-store.ts'),search=load('app/api/member/attendance-search/route.ts'),month='2026-09';
+const exception={exception_id:'EX1',local_member_id:'M1',reason_code:'injury',reason_text:'일반회원에게 보이면 안 되는 내부 상세 메모',start_date:'2026-09-10',end_date:'2026-10-15',is_active:'1',is_deleted:'0'};
+const body={sheets:{members:[{member_id:'M1',real_name:'예외회원',app_id:'exception-user',aliases:'',status:'active',join_date:'2026-01-01'}],events:[],attendance:[],profiles:[],exceptions:[exception]}};
+await snap.upsertSnapshotRecord('staff-month-v1:'+month,body,{},'2026-09-24');
+const request=()=>new Request(`${t.origin}/api/member/attendance-search?q=${encodeURIComponent('예외회원')}&month=${month}`,{headers:t.headers.member});
+let result=(await(await search.GET(request())).json()).results[0];
+assert.deepEqual(result.exception_status,{label:'부상',start_date:'2026-09-10',end_date:'2026-10-15'});assert.ok(!JSON.stringify(result).includes(exception.reason_text));
+body.sheets.exceptions[0]={...exception,is_active:'0',released_on:'2026-09-24'};await snap.upsertSnapshotRecord('staff-month-v1:'+month,body,{},'2026-09-24T01:00:00Z');
+result=(await(await search.GET(request())).json()).results[0];assert.equal(result.exception_status,undefined,'released exception disappears on the next lookup');
+console.log('PASS public attendance exception: status and dates only; release reflected; private memo hidden');t.close();

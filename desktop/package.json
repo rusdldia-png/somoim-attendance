@@ -1,0 +1,22 @@
+{
+  "name": "crew-attendance-desktop",
+  "version": "5.66.0",
+  "private": true,
+  "description": "소모임 크루 출석관리 Windows 관리 프로그램 (로컬 Node.js 서버 + SQLite)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "init-db": "node src/init_db.cjs",
+    "setup": "node src/crew_setup.cjs --open",
+    "start": "node src/stage3_server.cjs --port 43151",
+    "export": "node src/stage3_export.mjs",
+    "backup": "node src/stage3_full_backup.cjs --reason manual",
+    "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "playwright": "1.62.1",
+    "sharp": "0.35.5"
+  }
+}

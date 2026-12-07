@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#202938"/>
+  <path d="M172 188 222 128 258 165 296 118 344 188" fill="none" stroke="#70d6ad" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="300" text-anchor="middle" fill="#fff" font-family="Malgun Gothic, sans-serif" font-size="78" font-weight="900">또라이밍</text>
+  <path d="M196 344h120" stroke="#70d6ad" stroke-width="12" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,3 @@
+// User-confirmed legacy disposal ledger. No names or profile data. Survives stale DB restores.
+export const initialRetiredIds=["M0013","M0037","M0069","M0077","M0082","M0083","OLD_001","OLD_004","OLD_005","OLD_006","OLD_007","OLD_008","OLD_009","OLD_010","OLD_011","OLD_012","OLD_013","OLD_014","OLD_015","OLD_016","OLD_017","OLD_018","OLD_019","OLD_021","OLD_022","OLD_023","OLD_025","OLD_028","OLD_029","OLD_030","OLD_032","OLD_033","OLD_035","OLD_036","OLD_037","OLD_038","OLD_039","OLD_040","OLD_042","OLD_043","OLD_044","OLD_046","OLD_048","OLD_049","OLD_050","OLD_054","OLD_055","OLD_059"];
+export const initialDisposalDay="2026-10-20";

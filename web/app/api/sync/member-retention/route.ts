@@ -1,0 +1,14 @@
+import{verifyMainSyncToken}from'../../_staff-session';
+import{initializeRetention,retentionRules,runRetentionSweep}from'../../_remote-privacy';
+import{addMonths,kstDate,type RetentionRule}from'../../../privacy-retention-domain';
+
+export async function POST(request:Request){
+ if(!await verifyMainSyncToken(request.headers.get('x-main-sync-token')||''))return Response.json({error:'기본 프로그램 인증에 실패했습니다.'},{status:403,headers:{'cache-control':'no-store'}});
+ try{if(Number(request.headers.get('content-length')||0)>150000)return Response.json({error:'요청이 너무 큽니다.'},{status:413});const body=await request.json() as{rules?:RetentionRule[];assets?:{file_id:string;member_id:string}[]};if(!Array.isArray(body.rules)||body.rules.length>500)throw Error('회원 보존 규칙을 확인해주세요.');
+  const day=kstDate(),seen=new Set<string>();for(const row of body.rules){if(!/^[A-Za-z0-9_-]{1,100}$/.test(row.member_id)||seen.has(row.member_id)||!['active','inactive','unknown'].includes(row.status))throw Error('회원 보존 규칙이 올바르지 않습니다.');seen.add(row.member_id);if(row.erase_after){if(!/^\d{4}-\d{2}-\d{2}$/.test(row.erase_after))throw Error('폐기일을 확인해주세요.');if(row.date_basis==='user_confirmed_legacy_expired'){if(row.inactive_since||row.erase_after>day)throw Error('과거 탈퇴 확인값을 확인해주세요.')}else if(!row.inactive_since||row.erase_after!==addMonths(row.inactive_since))throw Error('탈퇴 후 3개월 기준을 확인해주세요.')}}
+  const assets=body.assets||[];if(!Array.isArray(assets)||assets.length>1000||assets.some(p=>!seen.has(p.member_id)||!/^[A-Za-z0-9_-]{10,200}$/.test(p.file_id)))throw Error('사진 폐기 대상을 확인해주세요.');
+  const db=await initializeRetention(),stamp=new Date().toISOString();await db.batch(body.rules.map(row=>db.prepare(`INSERT INTO member_retention_rules(member_id,status,inactive_since,erase_after,date_basis,erased_at,updated_at) VALUES(?,?,?,?,?,'',?) ON CONFLICT(member_id) DO UPDATE SET status=excluded.status,inactive_since=excluded.inactive_since,erase_after=excluded.erase_after,date_basis=excluded.date_basis,erased_at=CASE WHEN excluded.status='active' THEN '' WHEN member_retention_rules.erase_after=excluded.erase_after THEN member_retention_rules.erased_at ELSE '' END,updated_at=excluded.updated_at`).bind(row.member_id,row.status,row.inactive_since||'',row.erase_after||'',row.date_basis||'',stamp)));
+  const returning=body.rules.filter(r=>r.status==='active');if(returning.length)await db.batch(returning.map(row=>db.prepare('DELETE FROM privacy_disposed_assets WHERE member_id=?').bind(row.member_id)));
+  const result=await runRetentionSweep(assets),rules=await retentionRules();return Response.json({...result,rules:rules.map(({member_id,status,erase_after,erased_at})=>({member_id,status,erase_after,erased_at}))},{headers:{'cache-control':'no-store'}});
+ }catch(error){console.error('member retention failed',error);return Response.json({error:error instanceof Error?error.message:'개인정보 폐기 실패'},{status:500,headers:{'cache-control':'no-store'}})}
+}
